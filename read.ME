@@ -1,0 +1,94 @@
+🧩 Step-by-Step: Convert Your Pygame to .exe
+🧰 Requirements
+
+Make sure you already have:
+
+Your game file — e.g. game.py
+
+Python installed
+
+Pygame installed (pip install pygame)
+
+Internet access to install PyInstaller
+
+⚙️ Step 1 — Install PyInstaller
+
+Open your terminal (or VS Code terminal) inside your project folder and run:
+
+pip install pyinstaller
+
+⚙️ Step 2 — Create the .exe
+
+Still inside the folder containing game.py, run:
+
+pyinstaller --onefile --windowed game.py
+
+
+What each flag means:
+
+--onefile → packs everything into one single .exe
+
+--windowed → prevents the black console window from showing
+
+✅ After it finishes, you’ll see a new folder:
+
+dist/
+   └── game.exe
+
+
+That’s your standalone game!
+
+⚙️ Step 3 — (Optional) Add an Icon
+
+If you want your game to have its own icon:
+
+Find or create an .ico file (e.g. snake.ico)
+
+Run PyInstaller like this:
+
+pyinstaller --onefile --windowed --icon=snake.ico game.py
+
+⚙️ Step 4 — Test It
+
+Go into the dist folder and double-click game.exe
+🐍 Your snake game window should open and play normally!
+
+⚙️ Step 5 — Upload It to GitHub
+
+You can’t directly push .exe files to your main repo (they’re large and GitHub blocks some binaries).
+
+Instead:
+
+Option A — Use GitHub Releases
+
+Go to your GitHub repository.
+
+Click “Releases” → “Draft a new release”.
+
+Upload your game.exe.
+
+Add a title like v1.0 – Windows Build.
+
+Now anyone can download your game from the Releases tab.
+
+⚙️ Step 6 — Add a README Section
+
+In your README.md, add this:
+
+## 🎮 Play the Game
+1. Download `game.exe` from [Releases](https://github.com/YourUsername/YourRepo/releases)
+2. Double-click to play!
+3. Controls:
+   - Arrow keys → Move
+   - P → Pause
+   - C → Continue
+
+✅ Bonus Tip
+
+If your game uses images, sounds, or fonts — include them in the same folder and use relative paths in your code (e.g. images/snake.png).
+Then build again using:
+
+pyinstaller --onefile --add-data "images;images" game.py
+
+
+(Windows uses ; between paths; macOS/Linux use :)
